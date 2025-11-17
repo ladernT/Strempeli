@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spider-Man: No Way Home - Strem Friend Pro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/movie-page.css" />
+</head>
+<body>
+
+  <!-- Hero Section with Movie Cover -->
+  <section class="hero-section" style="background-image: linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7)), url('https://source.unsplash.com/random/1600x900/?spiderman,movie');">
+    <div class="hero-content">
+      <h1 class="hero-title">Spider-Man: No Way Home</h1>
+      <div class="hero-meta">
+        <span>2021</span>
+        <span>2h 28m</span>
+        <span class="hero-rating"><i class="fas fa-star"></i> 4.7/5</span>
+        <span>Action • Adventure • Fantasy</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary">
+          <i class="fas fa-play"></i> Reproducir
+        </button>
+        <button class="btn btn-outline">
+          <i class="fas fa-plus"></i> Favoritos
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Movie Content -->
+  <div class="movie-container">
+    <h2 class="section-title">Sinopsis</h2>
+    <p class="movie-description">
+      With Spider-Man's identity now revealed, Peter asks Doctor Strange for help. When a spell goes wrong, dangerous foes from other worlds start to appear, forcing Peter to discover what it truly means to be Spider-Man.
+    </p>
+
+    <!-- Movie Player -->
+    <div class="movie-player">
+      <iframe src="https://gradehgplus.com/e/examplespiderman" allowfullscreen></iframe>
+    </div>
+
+    <!-- Movie Details -->
+    <h2 class="section-title">Detalles</h2>
+    <div class="movie-details">
+      <div class="detail-card">
+        <div class="detail-title">Director</div>
+        <div class="detail-content">Jon Watts</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-title">Reparto</div>
+        <div class="detail-content">Tom Holland, Zendaya, Benedict Cumberbatch</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-title">Género</div>
+        <div class="detail-content">Action, Adventure, Fantasy</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-title">Duración</div>
+        <div class="detail-content">2h 28m</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="barra-flotante">
+    <a href="index.html"><i class="fas fa-home"></i>Inicio</a>
+    <a href="favoritos.html"><i class="fas fa-star"></i>Favoritos</a>
+    <a href="perfil.html" class="active"><i class="fas fa-user"></i>Perfil</a>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const playBtn = document.querySelector('.btn-primary');
+      playBtn.addEventListener('click', function() {
+        window.location.href = "https://gradehgplus.com/e/examplespiderman";
+      });
+
+      const favBtn = document.querySelector('.btn-outline');
+      favBtn.addEventListener('click', function() {
+        console.log("Añadiendo a favoritos");
+        this.innerHTML = '<i class="fas fa-check"></i> Añadido';
+        setTimeout(() => {
+          this.innerHTML = '<i class="fas fa-plus"></i> Favoritos';
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strem Friend Pro - Plataforma de streaming</title>
+    <meta name="theme-color" content="#2870FF" />
+    <meta name="description" content="Strem Friend Pro - La mejor plataforma de películas y series." />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div class="login-container" id="loginContainer">
+        <div class="login-box">
+            <div class="login-logo">
+                <i class="fas fa-play-circle"></i> Strem Friend Pro
+            </div>
+            <h2 class="login-title">Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" placeholder="Tu correo electrónico" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña</label>
+                    <input type="password" id="password" placeholder="Tu contraseña" required>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="rememberMe"> Recordar sesión
+                    </label>
+                </div>
+                <button type="submit" class="btn-login">Iniciar Sesión</button>
+
+                <div class="login-links">
+                    <a href="#">¿Olvidaste tu contraseña?</a>
+                    <a href="#" id="showRegister">Crear cuenta</a>
+                </div>
+            </form>
+
+            <div class="register-link">
+                ¿No tienes una cuenta? <a href="#" id="showRegisterLink">Regístrate ahora</a>
+            </div>
+        </div>
+
+        <!-- Formulario de Registro (inicialmente oculto) -->
+        <div class="login-box" id="registerBox" style="display: none; margin-top: 20px;">
+            <h2 class="login-title">Crear Cuenta</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Nombre completo</label>
+                    <input type="text" id="name" placeholder="Tu nombre completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Correo electrónico</label>
+                    <input type="email" id="registerEmail" placeholder="Tu correo electrónico" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña</label>
+                    <input type="password" id="registerPassword" placeholder="Crea una contraseña segura" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar contraseña</label>
+                    <input type="password" id="confirmPassword" placeholder="Repite tu contraseña" required>
+                </div>
+                <button type="submit" class="btn-login">Registrarse</button>
+
+                <div class="login-links">
+                    <a href="#" id="showLogin">Volver al inicio de sesión</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Plataforma de streaming (inicialmente oculta) -->
+    <div class="platform" id="platform">
+        <header id="main-header">
+            <a href="#" class="logo">
+                <i class="fas fa-play-circle"></i> Strem Friend Pro
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#">Películas</a></li>
+                    <li><a href="#">Series</a></li>
+                    <li><a href="#">Favoritos</a></li>
+                    <li><a href="#">Mi cuenta</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <i class="fas fa-search" id="searchToggle"></i>
+                <i class="fas fa-bell"></i>
+                <div class="user-avatar" id="userAvatar">
+                    U
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-dropdown-item" id="userProfile">
+                            <i class="fas fa-user"></i> Mi perfil
+                        </div>
+                        <div class="user-dropdown-item" id="userSettings">
+                            <i class="fas fa-cog"></i> Configuración
+                        </div>
+                        <div class="user-dropdown-item" id="logoutButton">
+                            <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Buscador (oculto por defecto) -->
+        <div class="search-container" id="searchContainer">
+            <div class="buscador">
+                <input type="text" id="inputBusqueda" placeholder="Buscar películas, series..." />
+                <button onclick="buscar()"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <!-- Hero Section con película destacada -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Avengers: Endgame</h1>
+                <p class="hero-description">Los Vengadores restantes deben encontrar una manera de recuperar a sus aliados para un enfrentamiento épico con Thanos, el malvado que diezmó el planeta y el universo.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="verPelicula('avengers.html', 'https://source.unsplash.com/random/300x450/?avengers,endgame', 'Avengers: Endgame (2019)')">
+                        <i class="fas fa-play"></i> Reproducir ahora
+                    </button>
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-info-circle"></i> Más información
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contenido principal -->
+        <main>
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>Tendencias del momento</h2>
+                    <a href="#" class="view-all">Ver todo <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="carrusel-container">
+                    <div class="carrusel">
+                        <div class="pelicula" onclick="verPelicula('dune.html', 'https://source.unsplash.com/random/300x450/?dune,movie', 'Dune (2021)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?dune,movie" alt="Dune">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Dune</div>
+                                <div class="pelicula-year">2021</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('spiderman.html', 'https://source.unsplash.com/random/300x450/?spiderman,movie', 'Spider-Man: No Way Home (2021)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?spiderman,movie" alt="Spider-Man">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Spider-Man: No Way Home</div>
+                                <div class="pelicula-year">2021</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('topgun.html', 'https://source.unsplash.com/random/300x450/?top,gun,movie', 'Top Gun: Maverick (2022)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?top,gun,movie" alt="Top Gun">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Top Gun: Maverick</div>
+                                <div class="pelicula-year">2022</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('oppenheimer.html', 'https://source.unsplash.com/random/300x450/?oppenheimer,movie', 'Oppenheimer (2023)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?oppenheimer,movie" alt="Oppenheimer">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Oppenheimer</div>
+                                <div class="pelicula-year">2023</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('avatar.html', 'https://source.unsplash.com/random/300x450/?avatar,movie', 'Avatar: The Way of Water (2022)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?avatar,movie" alt="Avatar">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Avatar: The Way of Water</div>
+                                <div class="pelicula-year">2022</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>Recomendado para ti</h2>
+                    <a href="#" class="view-all">Ver todo <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="carrusel-container">
+                    <div class="carrusel">
+                        <div class="pelicula" onclick="verPelicula('johnwick.html', 'https://source.unsplash.com/random/300x450/?john,wick,movie', 'John Wick 4 (2023)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?john,wick,movie" alt="John Wick">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">John Wick 4</div>
+                                <div class="pelicula-year">2023</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('missionimpossible.html', 'https://source.unsplash.com/random/300x450/?mission,impossible,movie', 'Mission: Impossible 7 (2023)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?mission,impossible,movie" alt="Mission: Impossible">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Mission: Impossible 7</div>
+                                <div class="pelicula-year">2023</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('guardians.html', 'https://source.unsplash.com/random/300x450/?guardians,galaxy,movie', 'Guardians of the Galaxy 3 (2023)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?guardians,galaxy,movie" alt="Guardians of the Galaxy">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Guardians of the Galaxy 3</div>
+                                <div class="pelicula-year">2023</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('fastx.html', 'https://source.unsplash.com/random/300x450/?fast,furious,movie', 'Fast X (2023)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?fast,furious,movie" alt="Fast X">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Fast X</div>
+                                <div class="pelicula-year">2023</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('thebatman.html', 'https://source.unsplash.com/random/300x450/?batman,movie', 'The Batman (2022)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?batman,movie" alt="The Batman">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">The Batman</div>
+                                <div class="pelicula-year">2022</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <div class="section-header">
+                    <h2>Nuevos lanzamientos</h2>
+                    <a href="#" class="view-all">Ver todo <i class="fas fa-chevron-right"></i></a>
+                </div>
+                <div class="carrusel-container">
+                    <div class="carrusel">
+                        <div class="pelicula" onclick="verPelicula('deadpool.html', 'https://source.unsplash.com/random/300x450/?deadpool,wolverine,movie', 'Deadpool & Wolverine (2024)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?deadpool,wolverine,movie" alt="Deadpool & Wolverine">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Deadpool & Wolverine</div>
+                                <div class="pelicula-year">2024</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('duneparttwo.html', 'https://source.unsplash.com/random/300x450/?dune,2,movie', 'Dune: Part Two (2024)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?dune,2,movie" alt="Dune: Part Two">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Dune: Part Two</div>
+                                <div class="pelicula-year">2024</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('furiosa.html', 'https://source.unsplash.com/random/300x450/?furiosa,mad,max,movie', 'Furiosa: A Mad Max Saga (2024)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?furiosa,mad,max,movie" alt="Furiosa">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Furiosa: A Mad Max Saga</div>
+                                <div class="pelicula-year">2024</div>
+                            </div>
+                        </div>
+
+                        <div class="pelicula" onclick="verPelicula('kingdom.html', 'https://source.unsplash.com/random/300x450/?kingdom,planet,apes,movie', 'Kingdom of the Planet of the Apes (2024)')">
+                            <div class="pelicula-img">
+                                <img src="https://source.unsplash.com/random/300x450/?kingdom,planet,apes,movie" alt="Kingdom of the Planet of the Apes">
+                                <div class="pelicula-hover">
+                                    <div class="pelicula-actions">
+                                        <div class="action-btn"><i class="fas fa-play"></i></div>
+                                        <div class="action-btn"><i class="fas fa-plus"></i></div>
+                                        <div class="action-btn"><i class="fas fa-thumbs-up"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="info">
+                                <div class="pelicula-title">Kingdom of the Planet of the Apes</div>
+                                <div class="pelicula-year">2024</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Barra de navegación inferior -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active">
+                <i class="fas fa-home nav-icon"></i>
+                <span>Inicio</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-search nav-icon"></i>
+                <span>Buscar</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-star nav-icon"></i>
+                <span>Favoritos</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fas fa-user nav-icon"></i>
+                <span>Perfil</span>
+            </a>
+        </nav>
+
+        <footer>
+            <div class="footer-links">
+                <a href="#">Inicio</a>
+                <a href="#">Explorar</a>
+                <a href="#">Mi lista</a>
+                <a href="#">Amigos</a>
+                <a href="#">Cuenta</a>
+                <a href="#">Políticas</a>
+                <a href="#">Soporte</a>
+            </div>
+            <div class="social-icons" style="margin: 20px 0;">
+                <i class="fab fa-facebook" style="color: var(--light-text); margin: 0 10px; font-size: 24px; cursor: pointer;"></i>
+                <i class="fab fa-twitter" style="color: var(--light-text); margin: 0 10px; font-size: 24px; cursor: pointer;"></i>
+                <i class="fab fa-instagram" style="color: var(--light-text); margin: 0 10px; font-size: 24px; cursor: pointer;"></i>
+                <i class="fab fa-youtube" style="color: var(--light-text); margin: 0 10px; font-size: 24px; cursor: pointer;"></i>
+            </div>
+            <p class="copyright">© 2025 Strem Friend Pro - Plataforma de streaming</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

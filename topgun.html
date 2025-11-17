@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Top Gun: Maverick - Strem Friend Pro</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/movie-page.css" />
+</head>
+<body>
+
+  <!-- Hero Section with Movie Cover -->
+  <section class="hero-section" style="background-image: linear-gradient(to top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7)), url('https://source.unsplash.com/random/1600x900/?top,gun,movie');">
+    <div class="hero-content">
+      <h1 class="hero-title">Top Gun: Maverick</h1>
+      <div class="hero-meta">
+        <span>2022</span>
+        <span>2h 11m</span>
+        <span class="hero-rating"><i class="fas fa-star"></i> 4.9/5</span>
+        <span>Action • Drama</span>
+      </div>
+      <div class="hero-actions">
+        <button class="btn btn-primary">
+          <i class="fas fa-play"></i> Reproducir
+        </button>
+        <button class="btn btn-outline">
+          <i class="fas fa-plus"></i> Favoritos
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Movie Content -->
+  <div class="movie-container">
+    <h2 class="section-title">Sinopsis</h2>
+    <p class="movie-description">
+      After more than thirty years of service as one of the Navy's top aviators, Pete Mitchell is where he belongs, pushing the envelope as a courageous test pilot and dodging the advancement in rank that would ground him.
+    </p>
+
+    <!-- Movie Player -->
+    <div class="movie-player">
+      <iframe src="https://gradehgplus.com/e/exampletopgun" allowfullscreen></iframe>
+    </div>
+
+    <!-- Movie Details -->
+    <h2 class="section-title">Detalles</h2>
+    <div class="movie-details">
+      <div class="detail-card">
+        <div class="detail-title">Director</div>
+        <div class="detail-content">Joseph Kosinski</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-title">Reparto</div>
+        <div class="detail-content">Tom Cruise, Miles Teller, Jennifer Connelly</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-title">Género</div>
+        <div class="detail-content">Action, Drama</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-title">Duración</div>
+        <div class="detail-content">2h 11m</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="barra-flotante">
+    <a href="index.html"><i class="fas fa-home"></i>Inicio</a>
+    <a href="favoritos.html"><i class="fas fa-star"></i>Favoritos</a>
+    <a href="perfil.html" class="active"><i class="fas fa-user"></i>Perfil</a>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const playBtn = document.querySelector('.btn-primary');
+      playBtn.addEventListener('click', function() {
+        window.location.href = "https://gradehgplus.com/e/exampletopgun";
+      });
+
+      const favBtn = document.querySelector('.btn-outline');
+      favBtn.addEventListener('click', function() {
+        console.log("Añadiendo a favoritos");
+        this.innerHTML = '<i class="fas fa-check"></i> Añadido';
+        setTimeout(() => {
+          this.innerHTML = '<i class="fas fa-plus"></i> Favoritos';
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
