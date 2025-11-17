@@ -1,0 +1,47 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #141414;
+    color: #fff;
+}
+
+header {
+    background-color: #141414;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid #e50914;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2.5em;
+    color: #e50914;
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.movie-poster {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.movie-poster:hover {
+    transform: scale(1.05);
+}
+
+img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #e50914;
+}
